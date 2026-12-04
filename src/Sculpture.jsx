@@ -108,7 +108,6 @@ export default function Sculpture({ variant = 'ribbon', paused, theme = 'dark' }
       addCode(1.55, .055, -.43, .02, mintMaterial); addCode(.93, .055, -.73, -.28, codeMaterial);
       addCode(.55, .055, -.94, -.58, paleMaterial); addCode(1.02, .055, -.17, -.58, mintMaterial);
       addCode(.25, .055, -1.18, -.88, codeMaterial); addCode(1.15, .055, -.7, -.88, paleMaterial);
-      const cameraDot = new THREE.Mesh(new THREE.SphereGeometry(.045, 12, 8), peach); cameraDot.position.set(0, 1.02, .1); screen.add(cameraDot);
       for (let row = 0; row < 4; row++) for (let col = 0; col < 10; col++) {
         const key = laptopMesh(new THREE.BoxGeometry(.18, .035, .13), row % 2 ? peach : silver, [-.88 + col * .195, -.23, -.25 + row * .19]);
         key.rotation.x = -.08;
@@ -116,8 +115,6 @@ export default function Sculpture({ variant = 'ribbon', paused, theme = 'dark' }
       for (let i = 0; i < 3; i++) laptopMesh(new THREE.BoxGeometry(.34 + i * .1, .035, .13), silver, [-.7 + i * .6, -.23, .58]);
       laptopMesh(new THREE.BoxGeometry(.7, .025, .38), lavender, [0, -.22, .79]);
       laptop.rotation.set(.28, -.27, -.05);
-      mesh(new THREE.SphereGeometry(.16, 24, 16), peach, [1.9, 1.35, .2]);
-      mesh(new THREE.TorusGeometry(.3, .055, 16, 48), silver, [-1.72, -.9, .45]);
     } else if (variant === 'stack') {
       for (let i = 0; i < 5; i++) {
         const tile = mesh(new THREE.BoxGeometry(1.7, .22, 1.3), i % 2 ? peach : lavender, [0, (i - 2) * .48, 0]);
@@ -127,13 +124,26 @@ export default function Sculpture({ variant = 'ribbon', paused, theme = 'dark' }
         pieces.push(tile);
       }
       sculpture.rotation.set(.35, -.5, -.25);
-      mesh(new THREE.SphereGeometry(.24, 24, 16), silver, [1.5, .8, .2]);
     } else {
-      const a = mesh(new THREE.TorusGeometry(1, .22, 32, 90), peach, [-.48, 0, 0]);
-      a.rotation.set(.3, .3, -.4);
-      const b = mesh(new THREE.TorusGeometry(1, .22, 32, 90), lavender, [.48, .1, 0]);
-      b.rotation.set(.3, 1.3, .4);
-      mesh(new THREE.SphereGeometry(.28, 28, 20), silver, [1.4, 1.3, -.3]);
+      // The final sculpture is a clean rotating SRC identity mark instead of
+      // the old rings and floating dot.
+      const badge = mesh(new RoundedBoxGeometry(3.45, .16, 1.95, 5, .12), lavender, [0, 0, -.08]);
+      badge.rotation.x = -.12;
+      const canvas = document.createElement('canvas');
+      canvas.width = 1024;
+      canvas.height = 512;
+      const context = canvas.getContext('2d');
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.font = '700 260px Arial, sans-serif';
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      context.fillStyle = '#ffbe0b';
+      context.fillText('SRC', canvas.width / 2, canvas.height / 2 + 12);
+      const textTexture = new THREE.CanvasTexture(canvas);
+      textTexture.colorSpace = THREE.SRGBColorSpace;
+      const textMaterial = new THREE.MeshBasicMaterial({ map: textTexture, transparent: true, side: THREE.DoubleSide });
+      const text = mesh(new THREE.PlaneGeometry(2.95, 1.48), textMaterial, [0, 0, .12]);
+      text.rotation.x = -.12;
       sculpture.rotation.z = -.2;
     }
 
