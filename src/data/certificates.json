@@ -1,0 +1,281 @@
+[
+  {
+    "title": "Cloud Computing Essentials",
+    "issuer": "AWS Training & Certification",
+    "category": "Cloud",
+    "date": "12 Mar 2026",
+    "id": "aws-cloud-computing-essentials",
+    "file": "/certificates/aws-cloud-computing-essentials.pdf",
+    "thumbnail": "/certificates/aws-cloud-computing-essentials.webp"
+  },
+  {
+    "title": "Cloud First Steps",
+    "issuer": "AWS Training & Certification",
+    "category": "Cloud",
+    "date": "12 Mar 2026",
+    "id": "aws-cloud-first-steps",
+    "file": "/certificates/aws-cloud-first-steps.pdf",
+    "thumbnail": "/certificates/aws-cloud-first-steps.webp"
+  },
+  {
+    "title": "Computing Solutions",
+    "issuer": "AWS Training & Certification",
+    "category": "Cloud",
+    "date": "12 Mar 2026",
+    "id": "aws-computing-solutions",
+    "file": "/certificates/aws-computing-solutions.pdf",
+    "thumbnail": "/certificates/aws-computing-solutions.webp"
+  },
+  {
+    "title": "First NoSQL Database",
+    "issuer": "AWS Training & Certification",
+    "category": "Cloud",
+    "date": "12 Mar 2026",
+    "id": "aws-first-nosql-database",
+    "file": "/certificates/aws-first-nosql-database.pdf",
+    "thumbnail": "/certificates/aws-first-nosql-database.webp"
+  },
+  {
+    "title": "Networking Concepts",
+    "issuer": "AWS Training & Certification",
+    "category": "Cloud",
+    "date": "14 Mar 2026",
+    "id": "aws-networking-concepts",
+    "file": "/certificates/aws-networking-concepts.pdf",
+    "thumbnail": "/certificates/aws-networking-concepts.webp"
+  },
+  {
+    "title": "Cloud Economics",
+    "issuer": "AWS Training & Certification",
+    "category": "Cloud",
+    "date": "16 Mar 2026",
+    "id": "aws-cloud-economics",
+    "file": "/certificates/aws-cloud-economics.pdf",
+    "thumbnail": "/certificates/aws-cloud-economics.webp"
+  },
+  {
+    "title": "File Systems in the Cloud",
+    "issuer": "AWS Training & Certification",
+    "category": "Cloud",
+    "date": "24 Mar 2026",
+    "id": "aws-file-systems",
+    "file": "/certificates/aws-file-systems.pdf",
+    "thumbnail": "/certificates/aws-file-systems.webp"
+  },
+  {
+    "title": "Databases in Practice",
+    "issuer": "AWS Training & Certification",
+    "category": "Cloud",
+    "date": "23 Mar 2026",
+    "id": "aws-databases",
+    "file": "/certificates/aws-databases.pdf",
+    "thumbnail": "/certificates/aws-databases.webp"
+  },
+  {
+    "title": "Core Security Concepts",
+    "issuer": "AWS Training & Certification",
+    "category": "Cloud",
+    "date": "23 Mar 2026",
+    "id": "aws-core-security",
+    "file": "/certificates/aws-core-security.pdf",
+    "thumbnail": "/certificates/aws-core-security.webp"
+  },
+  {
+    "title": "Auto-Healing and Scaling Applications",
+    "issuer": "AWS Training & Certification",
+    "category": "Cloud",
+    "date": "23 Mar 2026",
+    "id": "aws-auto-healing-scaling",
+    "file": "/certificates/aws-auto-healing-scaling.pdf",
+    "thumbnail": "/certificates/aws-auto-healing-scaling.webp"
+  },
+  {
+    "title": "Highly Available Web Applications",
+    "issuer": "AWS Training & Certification",
+    "category": "Cloud",
+    "date": "24 Mar 2026",
+    "id": "aws-high-availability",
+    "file": "/certificates/aws-high-availability.pdf",
+    "thumbnail": "/certificates/aws-high-availability.webp"
+  },
+  {
+    "title": "Connecting VPCs",
+    "issuer": "AWS Training & Certification",
+    "category": "Cloud",
+    "date": "24 Mar 2026",
+    "id": "aws-connecting-vpcs",
+    "file": "/certificates/aws-connecting-vpcs.pdf",
+    "thumbnail": "/certificates/aws-connecting-vpcs.webp"
+  },
+  {
+    "title": "Cyber Security and Privacy",
+    "issuer": "NPTEL · IIT Madras",
+    "category": "Courses",
+    "date": "Jul–Oct 2024",
+    "id": "nptel-cyber-security",
+    "file": "/certificates/nptel-cyber-security.pdf",
+    "thumbnail": "/certificates/nptel-cyber-security.webp"
+  },
+  {
+    "title": "Angular Web Developer Certification",
+    "issuer": "Infosys Springboard",
+    "category": "Courses",
+    "date": "14 Aug 2024",
+    "id": "infosys-angular",
+    "file": "/certificates/infosys-angular.pdf",
+    "thumbnail": "/certificates/infosys-angular.webp"
+  },
+  {
+    "title": "Software Engineering and Agile Software Development",
+    "issuer": "Infosys Springboard",
+    "category": "Courses",
+    "date": "13 Aug 2024",
+    "id": "infosys-software-engineering",
+    "file": "/certificates/infosys-software-engineering.pdf",
+    "thumbnail": "/certificates/infosys-software-engineering.webp"
+  },
+  {
+    "title": "UI / UX for Beginners",
+    "issuer": "Great Learning Academy",
+    "category": "Courses",
+    "date": "Aug 2024",
+    "id": "great-learning-ui-ux",
+    "file": "/certificates/great-learning-ui-ux.jpg",
+    "thumbnail": "/certificates/great-learning-ui-ux.webp"
+  },
+  {
+    "title": "Python Basic",
+    "issuer": "Digilabs · Level Up Program",
+    "category": "Courses",
+    "date": "22 Apr 2024",
+    "id": "digilabs-python",
+    "file": "/certificates/digilabs-python.png",
+    "thumbnail": "/certificates/digilabs-python.webp"
+  },
+  {
+    "title": "Java Basic",
+    "issuer": "Digilabs · Level Up Program",
+    "category": "Courses",
+    "date": "8 May 2024",
+    "id": "digilabs-java",
+    "file": "/certificates/digilabs-java.png",
+    "thumbnail": "/certificates/digilabs-java.webp"
+  },
+  {
+    "title": "C++ Basic",
+    "issuer": "Digilabs · Level Up Program",
+    "category": "Courses",
+    "date": "8 May 2024",
+    "id": "digilabs-cpp",
+    "file": "/certificates/digilabs-cpp.png",
+    "thumbnail": "/certificates/digilabs-cpp.webp"
+  },
+  {
+    "title": "C# Basic",
+    "issuer": "Digilabs · Level Up Program",
+    "category": "Courses",
+    "date": "8 May 2024",
+    "id": "digilabs-csharp",
+    "file": "/certificates/digilabs-csharp.png",
+    "thumbnail": "/certificates/digilabs-csharp.webp"
+  },
+  {
+    "title": "HTML Basic",
+    "issuer": "Digilabs · Level Up Program",
+    "category": "Courses",
+    "date": "8 May 2024",
+    "id": "digilabs-html",
+    "file": "/certificates/digilabs-html.png",
+    "thumbnail": "/certificates/digilabs-html.webp"
+  },
+  {
+    "title": "JavaScript Basic",
+    "issuer": "Digilabs · Level Up Program",
+    "category": "Courses",
+    "date": "8 May 2024",
+    "id": "digilabs-javascript",
+    "file": "/certificates/digilabs-javascript.png",
+    "thumbnail": "/certificates/digilabs-javascript.webp"
+  },
+  {
+    "title": "Web Development Internship",
+    "issuer": "The Website Makers",
+    "category": "Internships",
+    "date": "Oct–Nov 2023",
+    "id": "website-makers-internship",
+    "file": "/certificates/website-makers-internship.pdf",
+    "thumbnail": "/certificates/website-makers-internship.webp"
+  },
+  {
+    "title": "Data Science Workshop · Vortex ’25",
+    "issuer": "NIT Tiruchirappalli · CSE Association",
+    "category": "Events",
+    "date": "7–9 Mar 2025",
+    "id": "nit-trichy-data-science",
+    "file": "/certificates/nit-trichy-data-science.jpg",
+    "thumbnail": "/certificates/nit-trichy-data-science.webp"
+  },
+  {
+    "title": "KEC Hackathon 2025 · Software Edition",
+    "issuer": "Kongu Engineering College",
+    "category": "Events",
+    "date": "10–11 Mar 2025",
+    "id": "kec-hackathon",
+    "file": "/certificates/kec-hackathon.pdf",
+    "thumbnail": "/certificates/kec-hackathon.webp"
+  },
+  {
+    "title": "Industrial Visit",
+    "issuer": "Machenn Innovations",
+    "category": "Events",
+    "date": "7 Jun 2023",
+    "id": "machenn-industrial-visit",
+    "file": "/certificates/machenn-industrial-visit.pdf",
+    "thumbnail": "/certificates/machenn-industrial-visit.webp"
+  },
+  {
+    "title": "Cyber Crimes in Electronic Payment",
+    "issuer": "Nandha Engineering College",
+    "category": "Events",
+    "date": "28 Dec 2022",
+    "id": "cyber-crimes-seminar",
+    "file": "/certificates/cyber-crimes-seminar.pdf",
+    "thumbnail": "/certificates/cyber-crimes-seminar.webp"
+  },
+  {
+    "title": "ELEMENTS 2k23 · Quiz, Code-a-thon & Gaming",
+    "issuer": "Sri Ramakrishna Engineering College",
+    "category": "Events",
+    "date": "6 Oct 2023",
+    "id": "elements-2k23",
+    "file": "/certificates/elements-2k23.jpg",
+    "thumbnail": "/certificates/elements-2k23.webp"
+  },
+  {
+    "title": "GALAXY ’24 · Technical Quiz",
+    "issuer": "Government College of Engineering, Erode",
+    "category": "Events",
+    "date": "15 Mar 2024",
+    "id": "galaxy-technical-quiz",
+    "file": "/certificates/galaxy-technical-quiz.jpg",
+    "thumbnail": "/certificates/galaxy-technical-quiz.webp"
+  },
+  {
+    "title": "GALAXY ’24 · Code Cracking",
+    "issuer": "Government College of Engineering, Erode",
+    "category": "Events",
+    "date": "15 Mar 2024",
+    "id": "galaxy-code-cracking",
+    "file": "/certificates/galaxy-code-cracking.jpg",
+    "thumbnail": "/certificates/galaxy-code-cracking.webp"
+  },
+  {
+    "title": "ISTE Student Membership",
+    "issuer": "Indian Society for Technical Education",
+    "category": "Memberships",
+    "date": "25 Aug 2025 – 25 Aug 2027",
+    "id": "iste-membership",
+    "file": "/certificates/iste-membership.pdf",
+    "thumbnail": "/certificates/iste-membership.webp"
+  }
+]
