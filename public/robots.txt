@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chanthurusr.github.io/Portfolio_src/sitemap.xml
