@@ -24,7 +24,7 @@ function App(){const[theme,toggleTheme]=useTheme();const[menu,setMenu]=useState(
 return <div className={paused?'app paused':'app'}>
 <a className="skip" href="#about">Skip to content</a>
 <header className="header">
-  <a className="logo" href="#home" aria-label="SRC home">sr<span>c</span><i/></a>
+  <a className="logo" href="#home" aria-label="SRC home">sr<span>c</span></a>
   <nav id="main-navigation" className={menu?'nav open':'nav'} aria-label="Main navigation">
     {['About','Projects','Research','Skills','Experience','Certificates','Contact'].map(n=><a key={n} href={`#${n.toLowerCase()}`} onClick={()=>setMenu(false)}>{n}</a>)}
   </nav>
@@ -44,5 +44,5 @@ return <div className={paused?'app paused':'app'}>
 <section className="wrap section"><Heading number="06" kicker="BEYOND THE CODE" title="Small wins. Lasting growth."/><div className="achievement-grid">{[[Trophy,'Hackathon finalist','Kongu Engineering College · 2025'],[Code2,'Consistency is a superpower','LeetCode · 200 & 100-day badges in 2025; 50-day badges in 2024 & 2025'],[Award,'Leading from the front','Office Bearer · 2023–2025. Core Member · 2025–2026, Nandha Engineering College'],[Layers,'Building a community','Organised BRAINIACS and Codebreaker — team quizzes, tech identification and coding challenges'],[Database,'Always a student','Data Science Workshop · Vortex 2025, NIT Trichy'],[Code2,'Java & SQL foundations','HackerRank · Java (Basic) and SQL (Basic)']].map(([Icon,title,desc])=><article className="achievement" key={title}><Icon size={21}/><h3>{title}</h3><p>{desc}</p></article>)}</div></section>
 <Certificates/>
 <section id="contact" className="contact"><div className="wrap contact-layout"><div className="contact-copy"><p className="eyebrow">08 / NEXT CHAPTER</p><div className="availability"><i/> LET’S MAKE SOMETHING GREAT</div><h2>Good things start<br/>with a <em>hello.</em></h2><p>A project, an opportunity, or an interesting idea?<br/>I’d love to hear about it.</p><a className="email" href="mailto:chanthuruchanthuru77@gmail.com">chanthuruchanthuru77@gmail.com <ArrowUpRight size={22}/></a><div className="contact-meta"><a href="tel:+919597655559"><Phone size={15}/> +91 9597655559</a><span><MapPin size={15}/> Erode, Tamil Nadu, India</span></div></div><div className="contact-sculpture"><Sculpture variant="rings" paused={paused} theme={theme}/></div></div></section>
-</main><footer className="wrap"><a className="logo" href="#home">sr<span>c</span><i/></a><span>© {new Date().getFullYear()} Chanthuru S R. Built with curiosity.</span><a href="#home">BACK TO TOP ↑</a></footer></div>}
+</main><footer className="wrap"><a className="logo" href="#home">sr<span>c</span></a><span>© {new Date().getFullYear()} Chanthuru S R. Built with curiosity.</span><a href="#home">BACK TO TOP ↑</a></footer></div>}
 createRoot(document.getElementById('root')).render(<App/>);
