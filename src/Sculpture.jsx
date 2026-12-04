@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const descriptions = {
-  ribbon: 'Interactive rotating SRC identity mark',
+  ribbon: 'Interactive three-dimensional S R Chanthuru identity mark',
   stack: 'Interactive three-dimensional stack of floating violet and gold modules',
-  rings: 'Interactive rotating SRC identity mark',
+  rings: 'Interactive interlocking gold and violet rings',
 };
 
 function disposeObjects(root) {
@@ -81,7 +82,10 @@ export default function Sculpture({ variant = 'ribbon', paused, theme = 'dark' }
       context.textBaseline = 'middle';
       context.font = '700 300px Arial, sans-serif';
       context.fillStyle = '#ffbe0b';
-      context.fillText('SRC', canvas.width / 2, canvas.height / 2);
+      context.fillText('S R', canvas.width / 2, 220);
+      context.font = '700 108px Arial, sans-serif';
+      context.fillStyle = '#ffffff';
+      context.fillText('CHANTHURU', canvas.width / 2, 440);
       const identityTexture = new THREE.CanvasTexture(canvas);
       identityTexture.colorSpace = THREE.SRGBColorSpace;
       const identityMaterial = new THREE.MeshBasicMaterial({ map: identityTexture, transparent: true, side: THREE.DoubleSide });
@@ -98,6 +102,8 @@ export default function Sculpture({ variant = 'ribbon', paused, theme = 'dark' }
     } else {
       // The final sculpture is a clean rotating SRC identity mark instead of
       // the old rings and floating dot.
+      const badge = mesh(new RoundedBoxGeometry(3.45, .16, 1.95, 5, .12), lavender, [0, 0, -.08]);
+      badge.rotation.x = -.12;
       const canvas = document.createElement('canvas');
       canvas.width = 1024;
       canvas.height = 512;
@@ -113,7 +119,7 @@ export default function Sculpture({ variant = 'ribbon', paused, theme = 'dark' }
       const textMaterial = new THREE.MeshBasicMaterial({ map: textTexture, transparent: true, side: THREE.DoubleSide });
       const text = mesh(new THREE.PlaneGeometry(2.95, 1.48), textMaterial, [0, 0, .12]);
       text.rotation.x = -.12;
-      sculpture.rotation.z = 0;
+      sculpture.rotation.z = -.2;
     }
 
     const ambient = new THREE.AmbientLight('#ffffff', 1.5);
@@ -219,5 +225,5 @@ export default function Sculpture({ variant = 'ribbon', paused, theme = 'dark' }
     };
   }, [variant]);
 
-  return <div ref={host} className={`sculpture sculpture-${variant}${unavailable ? ' sculpture-unavailable' : ''}`} role="img" aria-label={descriptions[variant]}>{unavailable && (variant !== 'stack' ? <div className="identity-fallback" aria-hidden="true"><strong>SRC</strong></div> : <div className="sculpture-fallback" aria-hidden="true"><i/><i/></div>)}</div>;
+  return <div ref={host} className={`sculpture sculpture-${variant}${unavailable ? ' sculpture-unavailable' : ''}`} role="img" aria-label={descriptions[variant]}>{unavailable && (variant === 'ribbon' ? <div className="identity-fallback" aria-hidden="true"><strong>S R</strong><span>CHANTHURU</span></div> : <div className="sculpture-fallback" aria-hidden="true"><i/><i/></div>)}</div>;
 }
