@@ -4,7 +4,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const descriptions = {
-  ribbon: 'Interactive three-dimensional S R Chanthuru identity mark',
+  ribbon: 'Interactive three-dimensional laptop displaying colorful code',
   stack: 'Interactive three-dimensional stack of floating violet and gold modules',
   rings: 'Interactive interlocking gold and violet rings',
 };
@@ -72,24 +72,49 @@ export default function Sculpture({ variant = 'ribbon', paused, theme = 'dark' }
     };
 
     if (variant === 'ribbon') {
-      // Keep the hero sculpture intentionally minimal: only the personal mark.
-      const canvas = document.createElement('canvas');
-      canvas.width = 1200;
-      canvas.height = 620;
-      const context = canvas.getContext('2d');
-      context.clearRect(0, 0, canvas.width, canvas.height);
-      context.textAlign = 'center';
-      context.textBaseline = 'middle';
-      context.font = '700 300px Arial, sans-serif';
-      context.fillStyle = '#ffbe0b';
-      context.fillText('S R', canvas.width / 2, 220);
-      context.font = '700 108px Arial, sans-serif';
-      context.fillStyle = '#ffffff';
-      context.fillText('CHANTHURU', canvas.width / 2, 440);
-      const identityTexture = new THREE.CanvasTexture(canvas);
-      identityTexture.colorSpace = THREE.SRGBColorSpace;
-      const identityMaterial = new THREE.MeshBasicMaterial({ map: identityTexture, transparent: true, side: THREE.DoubleSide });
-      mesh(new THREE.PlaneGeometry(3.9, 2.02), identityMaterial, [0, 0, .1]);
+      // A small open laptop: the hero message is literally a little code and a
+      // new perspective, with a readable code editor on the screen.
+      const laptop = new THREE.Group();
+      sculpture.add(laptop);
+      const laptopMesh = (geometry, material, position = [0, 0, 0]) => {
+        const object = new THREE.Mesh(geometry, material);
+        object.position.set(...position);
+        laptop.add(object);
+        return object;
+      };
+      const deck = laptopMesh(new RoundedBoxGeometry(3.45, .16, 2.05, 3, .07), lavender, [0, -.45, .15]);
+      deck.rotation.x = -.08;
+      laptopMesh(new THREE.BoxGeometry(3.15, .055, 1.72), new THREE.MeshPhysicalMaterial({ color: '#211642', metalness: .2, roughness: .3 }), [0, -.34, .16]);
+      laptopMesh(new THREE.BoxGeometry(.62, .025, .45), new THREE.MeshPhysicalMaterial({ color: '#ff006e', metalness: .35, roughness: .22 }), [0, -.29, .83]);
+
+      const screen = new THREE.Group();
+      screen.position.set(0, .63, -.78);
+      screen.rotation.x = -.12;
+      laptop.add(screen);
+      screen.add(new THREE.Mesh(new RoundedBoxGeometry(3.35, 2.18, .14, 3, .065), lavender));
+      const display = new THREE.Mesh(new RoundedBoxGeometry(2.98, 1.78, .035, 2, .015), new THREE.MeshBasicMaterial({ color: '#10182d' }));
+      display.position.z = .09;
+      screen.add(display);
+      const codeMaterial = new THREE.MeshBasicMaterial({ color: '#fb5607' });
+      const mintMaterial = new THREE.MeshBasicMaterial({ color: '#ff006e' });
+      const paleMaterial = new THREE.MeshBasicMaterial({ color: '#3a86ff' });
+      const addCode = (width, height, x, y, material) => {
+        const line = new THREE.Mesh(new THREE.BoxGeometry(width, height, .025), material);
+        line.position.set(x, y, .12);
+        screen.add(line);
+      };
+      addCode(.22, .055, -1.18, .62, codeMaterial); addCode(1.13, .055, -.73, .62, mintMaterial);
+      addCode(.72, .055, -.84, .32, paleMaterial); addCode(.48, .055, .02, .32, codeMaterial);
+      addCode(1.55, .055, -.43, .02, mintMaterial); addCode(.93, .055, -.73, -.28, codeMaterial);
+      addCode(.55, .055, -.94, -.58, paleMaterial); addCode(1.02, .055, -.17, -.58, mintMaterial);
+      addCode(.25, .055, -1.18, -.88, codeMaterial); addCode(1.15, .055, -.7, -.88, paleMaterial);
+      for (let row = 0; row < 4; row++) for (let col = 0; col < 10; col++) {
+        const key = laptopMesh(new THREE.BoxGeometry(.18, .035, .13), row % 2 ? peach : silver, [-.88 + col * .195, -.23, -.25 + row * .19]);
+        key.rotation.x = -.08;
+      }
+      for (let i = 0; i < 3; i++) laptopMesh(new THREE.BoxGeometry(.34 + i * .1, .035, .13), silver, [-.7 + i * .6, -.23, .58]);
+      laptopMesh(new THREE.BoxGeometry(.7, .025, .38), lavender, [0, -.22, .79]);
+      laptop.rotation.set(.28, -.27, -.05);
     } else if (variant === 'stack') {
       for (let i = 0; i < 5; i++) {
         const tile = mesh(new THREE.BoxGeometry(1.7, .22, 1.3), i % 2 ? peach : lavender, [0, (i - 2) * .48, 0]);
@@ -195,7 +220,7 @@ export default function Sculpture({ variant = 'ribbon', paused, theme = 'dark' }
         elapsed += dt;
         if (!pointer.dragging) {
           if (variant === 'ribbon') {
-            // Keep the identity mark facing the visitor while gently changing perspective.
+            // Keep the code screen facing the visitor while gently changing perspective.
             group.rotation.y += (Math.sin(elapsed * .35) * .18 - group.rotation.y) * dt * 1.5;
             group.rotation.x += (0 - group.rotation.x) * dt;
           } else group.rotation.y += dt * .13;
@@ -225,5 +250,5 @@ export default function Sculpture({ variant = 'ribbon', paused, theme = 'dark' }
     };
   }, [variant]);
 
-  return <div ref={host} className={`sculpture sculpture-${variant}${unavailable ? ' sculpture-unavailable' : ''}`} role="img" aria-label={descriptions[variant]}>{unavailable && (variant === 'ribbon' ? <div className="identity-fallback" aria-hidden="true"><strong>S R</strong><span>CHANTHURU</span></div> : <div className="sculpture-fallback" aria-hidden="true"><i/><i/></div>)}</div>;
+  return <div ref={host} className={`sculpture sculpture-${variant}${unavailable ? ' sculpture-unavailable' : ''}`} role="img" aria-label={descriptions[variant]}>{unavailable && (variant === 'ribbon' ? <div className="laptop-fallback" aria-hidden="true"><div className="laptop-fallback-screen"><i/><i/><i/><i/></div><div className="laptop-fallback-deck"/></div> : <div className="sculpture-fallback" aria-hidden="true"><i/><i/></div>)}</div>;
 }
