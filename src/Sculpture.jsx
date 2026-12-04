@@ -2,11 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+import fontData from 'three/examples/fonts/helvetiker_bold.typeface.json';
 
 const descriptions = {
   ribbon: 'Interactive three-dimensional laptop displaying colorful code',
   stack: 'Interactive three-dimensional stack of floating violet and gold modules',
-  rings: 'Interactive interlocking gold and violet rings',
+  rings: 'Rotating extruded 3D lettering reading S R CHANTHURU',
 };
 
 function disposeObjects(root) {
@@ -125,26 +128,22 @@ export default function Sculpture({ variant = 'ribbon', paused, theme = 'dark' }
       }
       sculpture.rotation.set(.35, -.5, -.25);
     } else {
-      // The final sculpture is a clean rotating SRC identity mark instead of
-      // the old rings and floating dot.
-      const badge = mesh(new RoundedBoxGeometry(3.45, .16, 1.95, 5, .12), lavender, [0, 0, -.08]);
-      badge.rotation.x = -.12;
-      const canvas = document.createElement('canvas');
-      canvas.width = 1024;
-      canvas.height = 512;
-      const context = canvas.getContext('2d');
-      context.clearRect(0, 0, canvas.width, canvas.height);
-      context.font = '700 260px Arial, sans-serif';
-      context.textAlign = 'center';
-      context.textBaseline = 'middle';
-      context.fillStyle = '#ffbe0b';
-      context.fillText('SRC', canvas.width / 2, canvas.height / 2 + 12);
-      const textTexture = new THREE.CanvasTexture(canvas);
-      textTexture.colorSpace = THREE.SRGBColorSpace;
-      const textMaterial = new THREE.MeshBasicMaterial({ map: textTexture, transparent: true, side: THREE.DoubleSide });
-      const text = mesh(new THREE.PlaneGeometry(2.95, 1.48), textMaterial, [0, 0, .12]);
-      text.rotation.x = -.12;
-      sculpture.rotation.z = -.2;
+      // Actual extruded letters only: no canvas plane, plate, or decoration.
+      const font = new FontLoader().parse(fontData);
+      const addNameLine = (label, width, y) => {
+        const geometry = new TextGeometry(label, {
+          font, size: 1, depth: .18, curveSegments: 8,
+          bevelEnabled: true, bevelThickness: .025, bevelSize: .018, bevelSegments: 3,
+        });
+        geometry.computeBoundingBox();
+        const scale = width / (geometry.boundingBox.max.x - geometry.boundingBox.min.x);
+        geometry.scale(scale, scale, scale);
+        geometry.center();
+        mesh(geometry, [peach, lavender], [0, y, 0]);
+      };
+      addNameLine('S R', 1.75, .55);
+      addNameLine('CHANTHURU', 3.7, -.48);
+      sculpture.rotation.x = -.08;
     }
 
     const ambient = new THREE.AmbientLight('#ffffff', 1.5);
@@ -250,5 +249,5 @@ export default function Sculpture({ variant = 'ribbon', paused, theme = 'dark' }
     };
   }, [variant]);
 
-  return <div ref={host} className={`sculpture sculpture-${variant}${unavailable ? ' sculpture-unavailable' : ''}`} role="img" aria-label={descriptions[variant]}>{unavailable && (variant === 'ribbon' ? <div className="laptop-fallback" aria-hidden="true"><div className="laptop-fallback-screen"><i/><i/><i/><i/></div><div className="laptop-fallback-deck"/></div> : <div className="sculpture-fallback" aria-hidden="true"><i/><i/></div>)}</div>;
+  return <div ref={host} className={`sculpture sculpture-${variant}${unavailable ? ' sculpture-unavailable' : ''}`} role="img" aria-label={descriptions[variant]}>{unavailable && (variant === 'ribbon' ? <div className="laptop-fallback" aria-hidden="true"><div className="laptop-fallback-screen"><i/><i/><i/><i/></div><div className="laptop-fallback-deck"/></div> : variant === 'rings' ? <div className="identity-fallback" aria-hidden="true"><strong>S R</strong><span>CHANTHURU</span></div> : <div className="sculpture-fallback" aria-hidden="true"><i/><i/></div>)}</div>;
 }
